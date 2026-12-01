@@ -1,0 +1,80 @@
+# =============================================================
+# Central configuration for the Pakistan Citizen Services Assistant
+# (AskAgent - CS5004 Option 1, Track 3, Corrective RAG extension)
+#
+# You normally do NOT need to edit this file. API keys live in .env
+# (never here). Values can also be overridden by environment
+# variables: LLM_PROVIDER, LLM_MODEL, EMBEDDING_BACKEND.
+# =============================================================
+
+project:
+  name: Pakistan Citizen Services Assistant
+  short_name: AskAgent
+  version: 1.0.0
+  track: 3                      # Track 3: Citizen Services Guide
+  paper_extension: corrective_rag
+
+paths:
+  raw_documents_dir: data/raw_documents
+  processed_documents_dir: data/processed_documents
+  metadata_csv: data/metadata.csv
+  test_questions: data/test_questions.json
+  vector_store_dir: vector_store
+  reports_dir: reports
+  results_dir: evaluation/results
+  logs_dir: logs
+
+embedding:
+  backend: minilm               # minilm | hashing (offline fallback)
+  model_name: sentence-transformers/all-MiniLM-L6-v2
+  dimension: 384
+  batch_size: 32
+  device: cpu
+
+chunking:
+  target_tokens: 300            # assignment: about 300 tokens per chunk
+  overlap_tokens: 50            # overlap keeps context across chunk borders
+  min_chunk_tokens: 40          # merge tiny tails into the previous chunk
+
+retrieval:
+  top_k: 5                      # assignment: retrieve the top 3 to 5 chunks
+
+llm:
+  provider: gemini              # gemini | groq | ollama | none
+  model: gemini-2.0-flash       # good free-tier limits (see RUN_GUIDE Part 6)
+  temperature: 0.2              # low temperature = factual, stable answers
+  judge_temperature: 0.0        # the evaluation judge must be deterministic
+  max_output_tokens: 1200
+  request_timeout_seconds: 60
+  max_retries: 4                # retries with exponential backoff
+  retry_base_delay_seconds: 2.0
+  cache_enabled: true           # saves repeat API calls (quota friendly)
+  cache_dir: .llm_cache
+  gemini:
+    model: gemini-2.0-flash
+  groq:
+    model: llama-3.3-70b-versatile
+  ollama:
+    model: llama3.1:8b
+    url: http://localhost:11434
+
+agents:
+  max_verify_retries: 2         # assignment: at most 2 retries
+  router_fallback: keyword      # rule-based router when no LLM is available
+
+corrective_rag:
+  enabled_in_v3: true
+  correct_threshold: 0.45       # best chunk similarity >= this -> evidence good
+  wrong_threshold: 0.25         # best chunk similarity <  this -> rewrite+retry
+  max_corrective_rounds: 1      # one corrective retrieval pass (paper: CRAG)
+  use_llm_grader: false         # false = lightweight similarity grader
+
+tools:
+  fee_tables: config/fee_tables.json
+  service_rules: config/service_rules.json
+  working_days: [0, 1, 2, 3, 4] # Monday..Friday (0=Monday)
+  weekend: [5, 6]               # Saturday and Sunday are off in Pakistan
+
+logging:
+  level: INFO
+  file: logs/app.log

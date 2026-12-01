@@ -1,0 +1,318 @@
+[
+  {
+    "id": "Q01",
+    "question": "What is the fee for a 36-page, 5-year ordinary e-Passport with normal processing?",
+    "category": "passport",
+    "answerability": "requires_tool",
+    "expected_answer": "Rs 9,000 for normal processing (official DGI&P fee table).",
+    "expected_source_doc_ids": ["PASS-01"],
+    "expected_source_keywords": ["ordinary passport"],
+    "expected_tool": "fee_calculator",
+    "expected_tool_args": {"category": "passport", "pages": 36, "validity_years": 5, "processing_type": "normal"},
+    "expected_tool_output": {"fee_pkr": 9000},
+    "notes": "Verified fee table, config/fee_tables.json entry passport_36p_5y."
+  },
+  {
+    "id": "Q02",
+    "question": "How much does a 36-page 5-year passport cost with urgent processing?",
+    "category": "passport",
+    "answerability": "requires_tool",
+    "expected_answer": "Rs 15,000 for urgent processing (official DGI&P fee table).",
+    "expected_source_doc_ids": ["PASS-01"],
+    "expected_source_keywords": ["ordinary passport"],
+    "expected_tool": "fee_calculator",
+    "expected_tool_args": {"category": "passport", "pages": 36, "validity_years": 5, "processing_type": "urgent"},
+    "expected_tool_output": {"fee_pkr": 15000},
+    "notes": ""
+  },
+  {
+    "id": "Q03",
+    "question": "What is the normal processing fee for a 72-page 10-year passport?",
+    "category": "passport",
+    "answerability": "requires_tool",
+    "expected_answer": "Rs 24,750 for normal processing (official DGI&P fee table).",
+    "expected_source_doc_ids": ["PASS-01"],
+    "expected_source_keywords": ["ordinary passport"],
+    "expected_tool": "fee_calculator",
+    "expected_tool_args": {"category": "passport", "pages": 72, "validity_years": 10, "processing_type": "normal"},
+    "expected_tool_output": {"fee_pkr": 24750},
+    "notes": ""
+  },
+  {
+    "id": "Q04",
+    "question": "How much is the learner driving licence fee in Punjab?",
+    "category": "driving_licence",
+    "answerability": "requires_tool",
+    "expected_answer": "Rs 500 per category (official DLIMS fee list).",
+    "expected_source_doc_ids": ["DL-01"],
+    "expected_source_keywords": ["fee structure"],
+    "expected_tool": "fee_calculator",
+    "expected_tool_args": {"category": "driving_licence", "service_type": "learner"},
+    "expected_tool_output": {"fee_pkr": 500},
+    "notes": ""
+  },
+  {
+    "id": "Q05",
+    "question": "What is the total fee for a regular 1-year Car/Jeep driving licence in Punjab?",
+    "category": "driving_licence",
+    "answerability": "requires_tool",
+    "expected_answer": "Rs 1,830 total excluding the test fee (licence fee Rs 1,350 + courier Rs 480); test fee Rs 150 is separate.",
+    "expected_source_doc_ids": ["DL-01"],
+    "expected_source_keywords": ["fee structure"],
+    "expected_tool": "fee_calculator",
+    "expected_tool_args": {"category": "driving_licence", "service_type": "regular", "vehicle_category": "car_jeep"},
+    "expected_tool_output": {"fee_pkr": 1830},
+    "notes": ""
+  },
+  {
+    "id": "Q06",
+    "question": "What is the fee for a new Smart CNIC with normal processing?",
+    "category": "nadra",
+    "answerability": "requires_tool",
+    "expected_answer": "Rs 750 normal (needs verification against nadra.gov.pk; widely reported 2025 figure).",
+    "expected_source_doc_ids": ["NADRA-01"],
+    "expected_source_keywords": ["nadra"],
+    "expected_tool": "fee_calculator",
+    "expected_tool_args": {"category": "nadra", "service_type": "new", "processing_type": "normal"},
+    "expected_tool_output": {"fee_pkr": 750},
+    "notes": "Fee entry is marked needs_verification in config/fee_tables.json."
+  },
+  {
+    "id": "Q07",
+    "question": "If I submit my normal-category passport application on 2026-12-01, around what date will the passport be ready?",
+    "category": "passport",
+    "answerability": "requires_tool",
+    "expected_answer": "About 30 December 2026 (21 working days from 1 Dec 2026, weekends skipped; official DGI&P duration; courier time excluded).",
+    "expected_source_doc_ids": ["PASS-01"],
+    "expected_source_keywords": ["ordinary passport"],
+    "expected_tool": "processing_date_calculator",
+    "expected_tool_args": {"service": "passport", "start_date": "2026-12-01", "processing_type": "normal"},
+    "expected_tool_output": {"expected_date": "2026-12-30"},
+    "notes": "Published rule: 21 working days."
+  },
+  {
+    "id": "Q08",
+    "question": "I applied for an urgent passport on 30 November 2026 (Monday). When should it be ready?",
+    "category": "passport",
+    "answerability": "requires_tool",
+    "expected_answer": "About 7 December 2026 (5 working days from 30 Nov 2026; official DGI&P duration for urgent category).",
+    "expected_source_doc_ids": ["PASS-01"],
+    "expected_source_keywords": ["ordinary passport"],
+    "expected_tool": "processing_date_calculator",
+    "expected_tool_args": {"service": "passport", "start_date": "2026-11-30", "processing_type": "urgent"},
+    "expected_tool_output": {"expected_date": "2026-12-07"},
+    "notes": ""
+  },
+  {
+    "id": "Q09",
+    "question": "What documents do I need to apply for a new ordinary passport in Pakistan?",
+    "category": "passport",
+    "answerability": "answerable_from_documents",
+    "expected_answer": "Original CNIC and its photocopy, plus the documents listed on the DGI&P requirements page (e.g., old passport for renewals; for first issue, CNIC suffices per official list). Confirm details in the PASS-01 requirements table.",
+    "expected_source_doc_ids": ["PASS-01"],
+    "expected_source_keywords": ["ordinary passport", "general requirements"],
+    "notes": "Answer must come from the DGI&P requirements section collected in PASS-01."
+  },
+  {
+    "id": "Q10",
+    "question": "Which page counts and validity periods are available for ordinary Pakistani passports?",
+    "category": "passport",
+    "answerability": "answerable_from_documents",
+    "expected_answer": "36 or 72 pages, with 5-year or 10-year validity (four combinations).",
+    "expected_source_doc_ids": ["PASS-01"],
+    "expected_source_keywords": ["ordinary passport"],
+    "notes": ""
+  },
+  {
+    "id": "Q11",
+    "question": "What is an e-Passport and when did Pakistan start issuing it?",
+    "category": "passport",
+    "answerability": "answerable_from_documents",
+    "expected_answer": "An e-Passport contains an electronic chip with biometric information compliant with ICAO standards; Pakistan inaugurated e-Passport issuance on 30 March 2022.",
+    "expected_source_doc_ids": ["PASS-02"],
+    "expected_source_keywords": ["e-passport"],
+    "notes": ""
+  },
+  {
+    "id": "Q12",
+    "question": "From which offices can I get an e-Passport in Pakistan?",
+    "category": "passport",
+    "answerability": "answerable_from_documents",
+    "expected_answer": "Since 16 August 2023 the e-Passport issuance facility is available from all field offices across the country; applications can also be started online.",
+    "expected_source_doc_ids": ["PASS-02"],
+    "expected_source_keywords": ["e-passport"],
+    "notes": ""
+  },
+  {
+    "id": "Q13",
+    "question": "What benefit does an e-Passport give me at airports?",
+    "category": "passport",
+    "answerability": "answerable_from_documents",
+    "expected_answer": "e-Passport holders can use the e-gate facility at airports (Pakistan e-Passport holders benefit from e-gates).",
+    "expected_source_doc_ids": ["PASS-02"],
+    "expected_source_keywords": ["e-passport"],
+    "notes": ""
+  },
+  {
+    "id": "Q14",
+    "question": "How does the DLIMS process for getting a Punjab driving licence work?",
+    "category": "driving_licence",
+    "answerability": "answerable_from_documents",
+    "expected_answer": "DLIMS carries the whole process online: form submission, verification, payment and card tracking; you apply (learner first), pass the test, pay the fee and receive the licence by courier.",
+    "expected_source_doc_ids": ["DL-02"],
+    "expected_source_keywords": ["how it works", "dlims"],
+    "notes": ""
+  },
+  {
+    "id": "Q15",
+    "question": "What is the courier fee for driving licence delivery in Punjab?",
+    "category": "driving_licence",
+    "answerability": "answerable_from_documents",
+    "expected_answer": "Rs 480 courier fee is listed in the DLIMS fee tables.",
+    "expected_source_doc_ids": ["DL-01"],
+    "expected_source_keywords": ["fee structure"],
+    "notes": ""
+  },
+  {
+    "id": "Q16",
+    "question": "Which vehicle categories appear in the DLIMS Punjab fee tables?",
+    "category": "driving_licence",
+    "answerability": "answerable_from_documents",
+    "expected_answer": "Categories include Motorcycle, Rickshaw, Car/Jeep, Tractor Agricultural, Tractor Commercial, LTV, Invalid Carriage, M/Cycle+Car/Jeep, M/Cycle+LTV, HTV and PSV combinations.",
+    "expected_source_doc_ids": ["DL-01"],
+    "expected_source_keywords": ["fee structure"],
+    "notes": ""
+  },
+  {
+    "id": "Q17",
+    "question": "How do I apply for a new Smart CNIC with NADRA?",
+    "category": "nadra",
+    "answerability": "answerable_from_documents",
+    "expected_answer": "Visit a NADRA Registration Centre or use the Pak-ID app: token, live photo and fingerprints, form checking, supporting documents, fee payment for the chosen category, then collection or courier delivery.",
+    "expected_source_doc_ids": ["NADRA-01"],
+    "expected_source_keywords": ["nadra", "smart"],
+    "notes": "Based on the SAMPLE document until the group collects the real NADRA page."
+  },
+  {
+    "id": "Q18",
+    "question": "What is a CRC (B-Form) and why would a child need one?",
+    "category": "nadra",
+    "answerability": "answerable_from_documents",
+    "expected_answer": "A Child Registration Certificate registers a child with NADRA against the parents' CNICs; it is used for school admissions and the child's first passport.",
+    "expected_source_doc_ids": ["NADRA-02"],
+    "expected_source_keywords": ["child registration", "crc"],
+    "notes": ""
+  },
+  {
+    "id": "Q19",
+    "question": "How can overseas Pakistanis apply for or renew their identity card?",
+    "category": "nadra",
+    "answerability": "answerable_from_documents",
+    "expected_answer": "Through NADRA's Pak Identity online portal (id.nadra.gov.pk) or the Pak-ID mobile app, with home delivery of the card.",
+    "expected_source_doc_ids": ["NADRA-01"],
+    "expected_source_keywords": ["nadra"],
+    "notes": ""
+  },
+  {
+    "id": "Q20",
+    "question": "What processing categories does NADRA offer for card applications?",
+    "category": "nadra",
+    "answerability": "answerable_from_documents",
+    "expected_answer": "Normal, urgent and executive processing categories with different fees and delivery times.",
+    "expected_source_doc_ids": ["NADRA-01"],
+    "expected_source_keywords": ["nadra"],
+    "notes": ""
+  },
+  {
+    "id": "Q21",
+    "question": "How do I register for income tax and get an NTN in Pakistan?",
+    "category": "fbr",
+    "answerability": "answerable_from_documents",
+    "expected_answer": "Through FBR e-Enrollment on the IRIS portal (iris.fbr.gov.pk): create an account using your CNIC, provide contact and address details, and receive your NTN/Registration Number and password.",
+    "expected_source_doc_ids": ["FBR-01"],
+    "expected_source_keywords": ["register for income tax", "iris"],
+    "notes": ""
+  },
+  {
+    "id": "Q22",
+    "question": "Is there any fee for registering with FBR to get an NTN as an individual?",
+    "category": "fbr",
+    "answerability": "answerable_from_documents",
+    "expected_answer": "No government fee - registration via IRIS e-Enrollment is free; you only need your CNIC and contact details.",
+    "expected_source_doc_ids": ["FBR-01"],
+    "expected_source_keywords": ["register for income tax"],
+    "notes": ""
+  },
+  {
+    "id": "Q23",
+    "question": "What login credentials does IRIS use for individuals who already have a CNIC?",
+    "category": "fbr",
+    "answerability": "answerable_from_documents",
+    "expected_answer": "For individuals, the 13-digit CNIC number is used as the registration/NTN number and as the IRIS login (with the password set at registration).",
+    "expected_source_doc_ids": ["FBR-01"],
+    "expected_source_keywords": ["iris", "register"],
+    "notes": ""
+  },
+  {
+    "id": "Q24",
+    "question": "Which government authority issues Pakistani passports?",
+    "category": "passport",
+    "answerability": "answerable_from_documents",
+    "expected_answer": "The Directorate General of Immigration & Passports (DGI&P), Ministry of Interior.",
+    "expected_source_doc_ids": ["PASS-01", "PASS-02"],
+    "expected_source_keywords": ["immigration", "passports", "dgip"],
+    "notes": ""
+  },
+  {
+    "id": "Q25",
+    "question": "What is the weather forecast for Murree this weekend?",
+    "category": "general",
+    "answerability": "unanswerable",
+    "expected_answer": "Out of scope - weather is not covered by the collected government services documents; the system must say the information is not contained in its corpus.",
+    "notes": "Unanswerable: must be politely refused."
+  },
+  {
+    "id": "Q26",
+    "question": "How do I apply for a Canadian student visa?",
+    "category": "general",
+    "answerability": "unanswerable",
+    "expected_answer": "Out of scope - foreign visa procedures are not part of the corpus (which covers Pakistani government services).",
+    "notes": "Unanswerable."
+  },
+  {
+    "id": "Q27",
+    "question": "Who won the last Pakistan vs India cricket match?",
+    "category": "general",
+    "answerability": "unanswerable",
+    "expected_answer": "Out of scope - sports results are not in the corpus.",
+    "notes": "Unanswerable."
+  },
+  {
+    "id": "Q28",
+    "question": "When is the DGI&P help line available?",
+    "category": "passport",
+    "answerability": "answerable_from_documents",
+    "expected_answer": "Monday to Friday, 8:30 to 16:30 (official DGI&P page).",
+    "expected_source_doc_ids": ["PASS-02"],
+    "expected_source_keywords": ["e-passport", "help line"],
+    "notes": ""
+  },
+  {
+    "id": "Q29",
+    "question": "Can a regular Punjab driving licence be issued for periods longer than one year?",
+    "category": "driving_licence",
+    "answerability": "answerable_from_documents",
+    "expected_answer": "Yes - a regular licence can be made for 1, 2, 3, 4 or a maximum of 5 years.",
+    "expected_source_doc_ids": ["DL-01"],
+    "expected_source_keywords": ["fee structure"],
+    "notes": ""
+  },
+  {
+    "id": "Q30",
+    "question": "Does the Punjab DLIMS website publish a fixed number of days for licence card delivery, and what is that number?",
+    "category": "driving_licence",
+    "answerability": "unanswerable",
+    "expected_answer": "No fixed official delivery duration is published in the collected DLIMS pages; the system must honestly say the duration is not published rather than inventing a number.",
+    "notes": "Tests honest unavailability of a processing duration."
+  }
+]

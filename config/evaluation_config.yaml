@@ -1,0 +1,32 @@
+# =============================================================
+# Evaluation configuration (assignment Part D)
+# =============================================================
+
+versions: [v1, v2, v3]        # V1 LLM alone, V2 AskAgent, V3 AskAgent+CRAG
+
+judge:
+  enabled: true               # set false to skip judge scoring (saves quota)
+  temperature: 0.0            # deterministic judging
+  scale: 5                    # scores 1..5 as required by the assignment
+  # Judge validation: the assignment requires you to personally check the
+  # judge on 10 questions. scripts/validate_judge.py does this.
+  validation_sample_size: 10
+
+metrics:
+  recall_k: 5                 # Recall@5 - is the correct source retrieved?
+
+refusal_markers:               # phrases that count as a correct refusal
+  - "not contained in"
+  - "could not find"
+  - "cannot find"
+  - "no relevant information"
+  - "I do not have"
+  - "I don't have"
+  - "not able to answer"
+  - "cannot answer"
+  - "out of scope"
+  - "outside the scope"
+  - "recommend consulting"
+  - "please check the official"
+
+failure_cases: 3               # assignment: explain 3 failure cases

@@ -1,0 +1,56 @@
+{
+  "meta": {
+    "description": "Officially published processing durations used by the deterministic Processing-Date Calculator tool. Only durations with a real official source are marked verified. When nothing official is published, the rule carries 'unavailable_not_published' and the tool clearly says so instead of inventing a number.",
+    "counting_conventions": {
+      "working_days": "Counts Monday-Friday only; Saturdays and Sundays are skipped (Pakistan's usual weekend).",
+      "calendar_days": "Counts every day including weekends."
+    },
+    "last_reviewed": "2026-11-27"
+  },
+  "rules": [
+    {
+      "rule_id": "passport_normal_processing",
+      "service": "passport",
+      "attributes": { "processing_type": "normal" },
+      "published_processing": { "value": 21, "unit": "working_days" },
+      "source_name": "Directorate General of Immigration & Passports (DGI&P)",
+      "source_url": "https://dgip.gov.pk/passport/ordinary-passport.php",
+      "collected_date": "2026-11-27",
+      "verification_status": "verified_official_site",
+      "note": "Official page states 21 working days for normal category; courier delivery time is NOT included."
+    },
+    {
+      "rule_id": "passport_urgent_processing",
+      "service": "passport",
+      "attributes": { "processing_type": "urgent" },
+      "published_processing": { "value": 5, "unit": "working_days" },
+      "source_name": "Directorate General of Immigration & Passports (DGI&P)",
+      "source_url": "https://dgip.gov.pk/passport/ordinary-passport.php",
+      "collected_date": "2026-11-27",
+      "verification_status": "verified_official_site",
+      "note": "Official page states 5 working days for urgent category; courier delivery time is NOT included."
+    },
+    {
+      "rule_id": "nadra_cnic_processing",
+      "service": "cnic",
+      "attributes": {},
+      "published_processing": null,
+      "source_name": "NADRA",
+      "source_url": "https://www.nadra.gov.pk/",
+      "collected_date": "2026-11-27",
+      "verification_status": "unavailable_not_published",
+      "note": "NADRA does not publish a fixed card-production duration on its website. The calculator will explain this and can only estimate if the user supplies a duration."
+    },
+    {
+      "rule_id": "driving_licence_punjab_processing",
+      "service": "driving_licence",
+      "attributes": {},
+      "published_processing": null,
+      "source_name": "Punjab DLIMS",
+      "source_url": "https://dlims.punjab.gov.pk/",
+      "collected_date": "2026-11-27",
+      "verification_status": "unavailable_not_published",
+      "note": "DLIMS does not publish a fixed processing duration; licences are typically dispatched by courier after the test, but no official day count is published. The tool will answer 'unavailable' unless the user provides a duration."
+    }
+  ]
+}

@@ -1,6 +1,44 @@
-langgraph
-langchain
-langchain-community
-sentence-transformers
-faiss-cpu
-python-dotenv
+# =============================================================
+# Pakistan Citizen Services Assistant - dependencies
+# Install with:   pip install -r requirements.txt
+# (Full setup steps for beginners: RUN_GUIDE.md, Part 5)
+#
+# TIP (Windows users): plain "pip install torch" is already the
+# CPU version on Windows. On Linux/macOS you can force the small
+# CPU-only build first with:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+# =============================================================
+
+# --- Agentic workflow -----------------------------------------
+langgraph>=0.2.60          # builds and runs the 4-agent graph
+langchain-core>=0.3.0      # pulled in by langgraph, listed for clarity
+
+# --- RAG storage and embeddings -------------------------------
+faiss-cpu>=1.9.0           # local vector database (CPU only)
+sentence-transformers>=3.0 # all-MiniLM-L6-v2 embeddings (CPU friendly)
+torch>=2.2                 # required by sentence-transformers (see TIP above)
+
+# --- LLM providers (choose one; all have free options) --------
+google-genai>=1.0.0        # Gemini API (official new SDK)
+requests>=2.31.0           # Groq / Ollama REST calls
+
+# --- Document processing --------------------------------------
+pymupdf>=1.24.0            # extract text from government PDFs
+beautifulsoup4>=4.12.0     # extract text from saved official web pages
+lxml>=5.0.0                # fast HTML parser used by BeautifulSoup
+
+# --- Configuration, validation, utilities ---------------------
+pydantic>=2.7.0            # typed, validated configuration and schemas
+PyYAML>=6.0.0              # read config/settings.yaml
+python-dotenv>=1.0.0       # load .env (API keys) safely
+
+# --- Data handling and charts ---------------------------------
+pandas>=2.0.0              # corpus metadata, evaluation tables
+matplotlib>=3.8.0          # evaluation bar charts for the report
+
+# --- Web application ------------------------------------------
+streamlit>=1.35.0          # the user interface (chat + calculators)
+
+# --- Development helpers --------------------------------------
+graphviz>=0.20.0           # render the LangGraph workflow picture
+pytest>=8.0.0              # automated tests

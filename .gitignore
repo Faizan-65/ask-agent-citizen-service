@@ -1,11 +1,41 @@
+# =============================================================
+# Pakistan Citizen Services Assistant - .gitignore
+# NEVER commit secrets, virtual environments or large caches.
+# =============================================================
+
+# Secrets - the .env file holds your real API key
+.env
+
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
+*.egg-info/
 .venv/
 venv/
-.env
-data/processed/*
-!data/processed/.gitkeep
-data/vectorstore/*
-!data/vectorstore/.gitkeep
-.ipynb_checkpoints/
+.pytest_cache/
+.coverage
+
+# LLM response cache and logs
+.llm_cache/
+logs/
+
+# Generated vector store (rebuild it with: python scripts/build_index.py)
+vector_store/*
+!vector_store/.gitkeep
+
+# Experiment outputs (keep the folder, ignore big generated files)
+evaluation/results/run_*/
+
+# Generated charts and reports
+reports/*.png
+reports/results_table.md
+reports/corpus_inventory.md
+reports/failure_cases.md
+
+# Processed text extracted from raw documents
+data/processed_documents/*
+!data/processed_documents/.gitkeep
+
+# OS noise
 .DS_Store
+Thumbs.db

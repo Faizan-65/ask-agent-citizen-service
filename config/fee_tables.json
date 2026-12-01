@@ -1,0 +1,224 @@
+{
+  "meta": {
+    "description": "Verified government fee tables used by the deterministic Fee Calculator tool. Every entry records its official source and verification status. Fees change over time: when you collect fresh documents, update this file and keep the source URL and collection date.",
+    "currency": "PKR",
+    "last_reviewed": "2026-11-27",
+    "how_to_update": "See DATA_COLLECTION_GUIDE.md, section 'Updating fee tables'.",
+    "verification_legend": {
+      "verified_official_site": "Fee copied directly from the official government website page listed in source_url.",
+      "needs_verification": "Fee reported by multiple secondary sources but the official page could not be opened at review time. Confirm on the official site before trusting the number.",
+      "unavailable_not_published": "No reliable fee figure found. The tool will answer 'unavailable' for this entry instead of guessing."
+    }
+  },
+  "fees": [
+    {
+      "fee_id": "passport_36p_5y",
+      "category": "passport",
+      "service": "Ordinary e-Passport, 36 pages, 5 years validity",
+      "attributes": { "pages": 36, "validity_years": 5 },
+      "options": [
+        { "processing_type": "normal", "fee_pkr": 9000 },
+        { "processing_type": "urgent", "fee_pkr": 15000 }
+      ],
+      "source_name": "Directorate General of Immigration & Passports (DGI&P)",
+      "source_url": "https://dgip.gov.pk/passport/ordinary-passport.php",
+      "effective_date": "2026-10 (as published on the official page)",
+      "collected_date": "2026-11-27",
+      "verification_status": "verified_official_site"
+    },
+    {
+      "fee_id": "passport_36p_10y",
+      "category": "passport",
+      "service": "Ordinary e-Passport, 36 pages, 10 years validity",
+      "attributes": { "pages": 36, "validity_years": 10 },
+      "options": [
+        { "processing_type": "normal", "fee_pkr": 13500 },
+        { "processing_type": "urgent", "fee_pkr": 22500 }
+      ],
+      "source_name": "Directorate General of Immigration & Passports (DGI&P)",
+      "source_url": "https://dgip.gov.pk/passport/ordinary-passport.php",
+      "effective_date": "2026-10 (as published on the official page)",
+      "collected_date": "2026-11-27",
+      "verification_status": "verified_official_site"
+    },
+    {
+      "fee_id": "passport_72p_5y",
+      "category": "passport",
+      "service": "Ordinary e-Passport, 72 pages, 5 years validity",
+      "attributes": { "pages": 72, "validity_years": 5 },
+      "options": [
+        { "processing_type": "normal", "fee_pkr": 16500 },
+        { "processing_type": "urgent", "fee_pkr": 27000 }
+      ],
+      "source_name": "Directorate General of Immigration & Passports (DGI&P)",
+      "source_url": "https://dgip.gov.pk/passport/ordinary-passport.php",
+      "effective_date": "2026-10 (as published on the official page)",
+      "collected_date": "2026-11-27",
+      "verification_status": "verified_official_site"
+    },
+    {
+      "fee_id": "passport_72p_10y",
+      "category": "passport",
+      "service": "Ordinary e-Passport, 72 pages, 10 years validity",
+      "attributes": { "pages": 72, "validity_years": 10 },
+      "options": [
+        { "processing_type": "normal", "fee_pkr": 24750 },
+        { "processing_type": "urgent", "fee_pkr": 40500 }
+      ],
+      "source_name": "Directorate General of Immigration & Passports (DGI&P)",
+      "source_url": "https://dgip.gov.pk/passport/ordinary-passport.php",
+      "effective_date": "2026-10 (as published on the official page)",
+      "collected_date": "2026-11-27",
+      "verification_status": "verified_official_site"
+    },
+    {
+      "fee_id": "licence_learner_any_category",
+      "category": "driving_licence",
+      "service": "Learner driving licence (any vehicle category), Punjab",
+      "attributes": { "service_type": "learner" },
+      "options": [
+        { "processing_type": "normal", "fee_pkr": 500, "note": "Per category (bike, car, etc.), valid 6 months" }
+      ],
+      "source_name": "Punjab DLIMS (Driving Licence Information Management System)",
+      "source_url": "https://dlims.punjab.gov.pk/",
+      "effective_date": "2025-2026 fee list (official DLIMS FAQ)",
+      "collected_date": "2026-11-27",
+      "verification_status": "verified_official_site"
+    },
+    {
+      "fee_id": "licence_regular_car_jeep",
+      "category": "driving_licence",
+      "service": "Regular driving licence, Car/Jeep, Punjab (1 year)",
+      "attributes": { "service_type": "regular", "vehicle_category": "car_jeep" },
+      "options": [
+        {
+          "processing_type": "normal",
+          "fee_pkr": 1830,
+          "breakdown": { "test_fee_pkr": 150, "licence_fee_pkr": 1350, "courier_fee_pkr": 480 },
+          "note": "Total excluding test fee is Rs 1830 per official table; test fee Rs 150 is paid separately at the licensing centre."
+        }
+      ],
+      "source_name": "Punjab DLIMS Fee Structure",
+      "source_url": "https://dlims.punjab.gov.pk/fee_structure",
+      "effective_date": "as published on the official page",
+      "collected_date": "2026-11-27",
+      "verification_status": "verified_official_site"
+    },
+    {
+      "fee_id": "licence_regular_motorcycle",
+      "category": "driving_licence",
+      "service": "Regular driving licence, Motorcycle, Punjab (1 year)",
+      "attributes": { "service_type": "regular", "vehicle_category": "m_cycle" },
+      "options": [
+        {
+          "processing_type": "normal",
+          "fee_pkr": 930,
+          "breakdown": { "test_fee_pkr": 50, "licence_fee_pkr": 450, "courier_fee_pkr": 480 },
+          "note": "Total excluding test fee is Rs 930 per official table; test fee Rs 50 paid separately."
+        }
+      ],
+      "source_name": "Punjab DLIMS Fee Structure",
+      "source_url": "https://dlims.punjab.gov.pk/fee_structure",
+      "effective_date": "as published on the official page",
+      "collected_date": "2026-11-27",
+      "verification_status": "verified_official_site"
+    },
+    {
+      "fee_id": "licence_regular_ltv",
+      "category": "driving_licence",
+      "service": "Regular driving licence, LTV, Punjab (1 year)",
+      "attributes": { "service_type": "regular", "vehicle_category": "ltv" },
+      "options": [
+        {
+          "processing_type": "normal",
+          "fee_pkr": 2330,
+          "breakdown": { "test_fee_pkr": 150, "licence_fee_pkr": 1850, "courier_fee_pkr": 480 },
+          "note": "Total excluding test fee is Rs 2330 per official table."
+        }
+      ],
+      "source_name": "Punjab DLIMS Fee Structure",
+      "source_url": "https://dlims.punjab.gov.pk/fee_structure",
+      "effective_date": "as published on the official page",
+      "collected_date": "2026-11-27",
+      "verification_status": "verified_official_site"
+    },
+    {
+      "fee_id": "licence_international_car_jeep",
+      "category": "driving_licence",
+      "service": "International driving licence, Car/Jeep, Punjab (1 year)",
+      "attributes": { "service_type": "international", "vehicle_category": "car_jeep" },
+      "options": [
+        {
+          "processing_type": "normal",
+          "fee_pkr": 1830,
+          "breakdown": { "licence_fee_pkr": 1350, "courier_fee_pkr": 480 },
+          "note": "Per annum total per official table (fee + courier)."
+        }
+      ],
+      "source_name": "Punjab DLIMS Fee Structure",
+      "source_url": "https://dlims.punjab.gov.pk/fee_structure",
+      "effective_date": "as published on the official page",
+      "collected_date": "2026-11-27",
+      "verification_status": "verified_official_site"
+    },
+    {
+      "fee_id": "nadra_cnic_new_smart",
+      "category": "nadra",
+      "service": "New Smart National Identity Card (SNIC), adult",
+      "attributes": { "service_type": "new" },
+      "options": [
+        { "processing_type": "normal", "fee_pkr": 750 },
+        { "processing_type": "urgent", "fee_pkr": 1500 },
+        { "processing_type": "executive", "fee_pkr": 2500 }
+      ],
+      "source_name": "NADRA (fee widely reported by Pakistani news outlets; official fee page was unreachable at review time)",
+      "source_url": "https://www.nadra.gov.pk/",
+      "effective_date": "reported 2025",
+      "collected_date": "2026-11-27",
+      "verification_status": "needs_verification"
+    },
+    {
+      "fee_id": "nadra_cnic_modification",
+      "category": "nadra",
+      "service": "Data modification on Smart National Identity Card (CNIC)",
+      "attributes": { "service_type": "modification" },
+      "options": [
+        { "processing_type": "normal", "fee_pkr": 750 },
+        { "processing_type": "urgent", "fee_pkr": 1500 },
+        { "processing_type": "executive", "fee_pkr": 2500 }
+      ],
+      "source_name": "NADRA (fee widely reported by Pakistani news outlets; official fee page was unreachable at review time)",
+      "source_url": "https://www.nadra.gov.pk/",
+      "effective_date": "reported 2025",
+      "collected_date": "2026-11-27",
+      "verification_status": "needs_verification"
+    },
+    {
+      "fee_id": "nadra_crc_b_form",
+      "category": "nadra",
+      "service": "Child Registration Certificate (CRC / B-Form)",
+      "attributes": { "service_type": "crc" },
+      "options": [],
+      "source_name": "NADRA",
+      "source_url": "https://www.nadra.gov.pk/",
+      "effective_date": "",
+      "collected_date": "2026-11-27",
+      "verification_status": "unavailable_not_published",
+      "note": "CRC fees vary by category and were not verifiable from an official page at review time. The tool correctly returns 'unavailable' for this entry until you add the verified figure from nadra.gov.pk."
+    },
+    {
+      "fee_id": "fbr_ntn_registration_individual",
+      "category": "fbr",
+      "service": "NTN / Income tax registration for an individual (e-Enrollment via IRIS)",
+      "attributes": { "service_type": "registration" },
+      "options": [
+        { "processing_type": "normal", "fee_pkr": 0, "note": "Registration itself is free of charge; you only need your CNIC and contact details on iris.fbr.gov.pk." }
+      ],
+      "source_name": "Federal Board of Revenue (FBR)",
+      "source_url": "https://www.fbr.gov.pk/RegisterForIncomeTax",
+      "effective_date": "as published on the official page",
+      "collected_date": "2026-11-27",
+      "verification_status": "verified_official_site"
+    }
+  ]
+}
