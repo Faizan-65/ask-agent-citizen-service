@@ -40,7 +40,7 @@ retrieval:
   top_k: 5                      # assignment: retrieve the top 3 to 5 chunks
 
 llm:
-  provider: gemini              # gemini | groq | ollama | none
+  provider: ollama               # gemini | groq | ollama | none
   model: gemini-2.0-flash       # good free-tier limits (see RUN_GUIDE Part 6)
   temperature: 0.2              # low temperature = factual, stable answers
   judge_temperature: 0.0        # the evaluation judge must be deterministic
