@@ -22,6 +22,12 @@ import numpy as np
 from src.logging_config import get_logger
 from src.schemas import Chunk
 
+# shortcut: faiss + torch both bundle their own OpenMP runtime; running both
+# multi-threaded in one process segfaults on some macOS setups. Single-threaded
+# faiss is plenty fast for this corpus size, so just force it instead of
+# chasing OpenMP build flags. Upgrade if the corpus grows into the 100k+ range.
+faiss.omp_set_num_threads(1)
+
 logger = get_logger("vector_store")
 
 INDEX_FILE = "index.faiss"

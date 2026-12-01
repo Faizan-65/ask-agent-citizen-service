@@ -14,6 +14,13 @@ your ``.env`` file) so you never have to edit YAML to switch providers:
 from __future__ import annotations
 
 import os
+
+# shortcut: faiss and torch each bundle their own OpenMP runtime; loading
+# both in one process aborts with "OMP: Error #15" on some setups (notably
+# macOS). This must be set before either library is imported anywhere, so it
+# lives in config.py, which every entry point imports first.
+os.environ.setdefault("KMP_DUPLICATE_LIB_OK", "TRUE")
+
 from functools import lru_cache
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Union

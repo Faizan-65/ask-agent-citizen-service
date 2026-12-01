@@ -48,12 +48,17 @@ class MiniLMEmbedder(BaseEmbedder):
     def __init__(self, settings: EmbeddingSettings):
         try:
             from sentence_transformers import SentenceTransformer
+            import torch
         except ImportError as exc:
             raise RuntimeError(
                 "sentence-transformers is not installed. Run: "
                 "pip install sentence-transformers  (or set "
                 "EMBEDDING_BACKEND=hashing in .env for offline mode)."
             ) from exc
+        # shortcut: torch's multi-threaded CPU ops segfault on some macOS
+        # setups when faiss is also loaded in-process (both bundle OpenMP).
+        # Single-threaded torch is plenty fast for this corpus size.
+        torch.set_num_threads(1)
         self.name = f"minilm:{settings.model_name}"
         self.settings = settings
         logger.info("Loading embedding model %s (first run downloads ~80MB)",
